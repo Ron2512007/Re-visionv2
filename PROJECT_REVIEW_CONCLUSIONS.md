@@ -1,54 +1,65 @@
 # Re-vision: Project Review Conclusions
 
 **Updated:** 2026-12-04  
-**Purpose:** Record the current conclusions from reviewing the original repository, proposal draft, open-items list, and project-planning conversation.
+**Purpose:** Record current conclusions from the original repository, proposal, planning notes, and instructor guidance.
 
-## Current direction
+## Confirmed so far
 
-The instructor has confirmed that SVM is allowed and that the first proposal draft is acceptable. Earlier advice to replace HOG + SVM with deep-learning models was based on an incorrect assumption and should not guide the project. Keep the original proposal as the working direction unless the instructor later changes or narrows it.
+- The instructor approved the **machine-learning track**.
+- The instructor said **SVM is allowed** and the first proposal draft is acceptable as a direction.
+- The project should be **white box**. The student may take inspiration from known methods, but must understand and explain the design and implement the required core work.
+- The exact role of SVM within the ML-track requirements, the accepted library boundary, and the final feature scope still need clarification.
 
-The proposal describes a still-image system that detects cars and pedestrians, returns bounding boxes and class-presence answers, and reports processing time. The later ideas about live video, lane detection, braking zones, and driver alerts are separate extensions; they are not part of the current approved scope unless explicitly added.
+Earlier advice to replace HOG + SVM outright with deep-learning models was based on an assumption that the instructor has since corrected. Do not treat that advice as a project decision.
 
-## What exists
+## Current proposal direction
 
-The original repository contains a working car/no-car crop classifier. It extracts HOG features and trains a linear SVM through OpenCV. On its fixed split, it trained on 840 crops and classified 209 of 210 held-out crops correctly: 109/110 car crops and 100/100 no-car crops.
+The first proposal describes a still-image system for detecting cars and pedestrians, returning bounding boxes and class-presence answers, and reporting processing time. The proposal is the current accepted starting point.
 
-This is evidence for crop-level car classification only. It does not demonstrate full-image object detection, bounding-box accuracy, pedestrian performance, or real-world road-scene performance. The code does not yet implement the full-frame scan, box filtering, pedestrian classifier, or user-facing proposal demo.
+Later discussions explored live video, lane detection, braking zones, and driver alerts. The student's reply about those ideas was decision-related but did not clearly settle whether to include or exclude them. Keep their status **open** until the student and instructor confirm the scope.
 
-The UIUC car crops are side-view, grayscale, 100×40 images. The repository also identifies a Daimler pedestrian crop dataset, but it does not contain prepared full-scene annotations for both classes. The crop datasets alone do not establish that the proposed full-image system works on representative scenes.
+## What exists in the original repository
+
+The repository contains a working car/no-car crop classifier. It extracts HOG features and trains a linear SVM through OpenCV. On its fixed split, it trained on 840 crops and classified 209 of 210 held-out crops correctly: 109/110 car crops and 100/100 no-car crops.
+
+This is evidence for crop-level car classification only. It does not demonstrate full-image object detection, bounding-box accuracy, pedestrian performance, or real-world road-scene performance. The code does not yet implement full-frame scanning, box filtering, a pedestrian classifier, or the proposed user-facing demo.
+
+The UIUC car crops are side-view, grayscale, 100×40 images. The repository also identifies a Daimler pedestrian crop dataset, but it does not contain prepared full-scene annotations for both classes. Crop datasets alone do not establish that the proposed full-image system works on representative scenes.
 
 ## Main conclusions
 
-1. **The current HOG + SVM direction remains viable.** Treat the 209/210 result as a preliminary baseline and preserve its limitations whenever it is reported.
-2. **The proposal and implementation are at different stages.** The proposal describes full-image car and pedestrian detection; the code currently classifies car crops. The next technical milestone should close that gap in small, measurable steps.
-3. **Full-frame detection needs more than a crop classifier.** A scanning strategy must locate candidate regions at different positions and sizes, then produce boxes and suppress duplicate detections. These parts should be implemented and explained as the project's own algorithmic work where the instructor's white-box expectations require it.
-4. **Data suitability is a major risk.** Side-view car crops and pedestrian crops may be useful for initial classifier experiments, but they do not substitute for representative, labeled full scenes when evaluating localization. Check data terms before using or redistributing any dataset.
-5. **Keep scope controlled.** Do not merge lane segmentation, video processing, braking distance, or alerts into the baseline proposal without the instructor's approval. These additions substantially change the data, algorithms, evaluation, and system design.
-6. **SVM approval does not answer every compliance question.** Confirm the selected project track, what code must be implemented without library calls, and how the compiled-language or two-language requirement applies. If the selected track has additional deployment, async, security, or load-analysis requirements, record the instructor's exact interpretation.
-7. **Handle the student declaration carefully.** The proposal includes a statement that it was written by the student alone, while AI assistance was used during planning and drafting. Confirm the school's AI-use rules and make sure the submitted document and declaration truthfully follow them before signing.
+1. **The original HOG + SVM proposal remains a valid starting direction under the instructor's ruling.** The scope still needs to be stated consistently between proposal and implementation.
+2. **The proposal and implementation are at different stages.** The proposal describes full-image car and pedestrian detection; the code currently classifies car crops. Close that gap in small, measurable steps.
+3. **Full-frame detection needs more than a crop classifier.** A scanning strategy must locate candidate regions at different positions and sizes, then produce boxes and suppress duplicates. These are strong candidates for the project's own white-box work, subject to instructor guidance.
+4. **Taking inspiration is compatible with white-box work when the student owns and can explain the implementation.** Use prior methods as references for design choices; do not rely on a copied or opaque end-to-end detector.
+5. **Data suitability is a major risk.** Side-view car crops and pedestrian crops may support initial experiments, but do not substitute for representative, labeled full scenes when evaluating localization. Check dataset terms before use or redistribution.
+6. **SVM approval does not automatically settle every ML-track requirement.** The written project checklist says to build and train a deep-learning model, while the instructor has said SVM is allowed. Ask how those statements fit together; do not independently override the instructor or assume SVM alone satisfies every written requirement.
+7. **The code's use of OpenCV is a separate white-box question.** Approval of SVM as an approach does not necessarily answer whether OpenCV's HOG/SVM implementations may supply the core or which parts must be written by the student.
+8. **Other formal requirements remain open.** Confirm the compiled-language or two-integrated-language requirement, any ML deployment/pipeline requirement, and the expected performance/load work for the approved design.
+9. **Handle the student declaration carefully.** The proposal includes a statement that it was written by the student alone, while AI assistance was used during planning and drafting. Confirm the school's AI-use rules and ensure the submitted document and declaration truthfully follow them before signing.
 
 ## Recommended work sequence
 
-1. Confirm the track, white-box expectations, language requirement, proposal scope, and accepted data sources with the instructor.
-2. Reproduce and document the current car crop baseline, including the pinned environment and the fixed split.
-3. Prepare the pedestrian crop experiment if it remains in the approved scope.
-4. Build full-frame detection from the approved classifiers; label or obtain representative scenes for validation and final evaluation.
-5. Report crop classification separately from full-frame detection. For full scenes, measure box-level precision/recall and localization quality per class, review misses and false detections, and measure processing time on the chosen computer.
-6. Add the interface and any optional extensions only after the core detection milestone works.
+1. Record the instructor's exact interpretation of SVM, the ML-track model requirement, white-box boundaries, languages, and deployment.
+2. Reproduce and document the current car crop baseline, including its pinned environment and fixed split.
+3. Prepare the pedestrian experiment if it remains in the approved scope.
+4. Build full-frame detection from the approved approach; obtain or label representative scenes for validation and final evaluation.
+5. Report crop classification separately from full-scene detection. For full scenes, measure localization and per-class precision/recall, review misses and false detections, and measure processing time on the chosen computer.
+6. Add any approved video, lane, braking-zone, alert, or interface work only after its place in the scope is clear.
 
-## Questions still open
+## Questions to resolve
 
-- Which project track is formally approved?
-- Does the instructor accept OpenCV's HOG and SVM implementations, or must some core component be implemented directly?
-- Which part of the scanning, box filtering, or evaluation algorithm must be the student's own white-box implementation?
-- Which language solution satisfies the rubric, and where must the compiled or second language be integrated?
+- When the instructor says SVM is allowed in the ML track, does that mean HOG + SVM can be the main model, or does a separate deep-learning model remain required?
+- Which core parts may use OpenCV, and which parts (for example, scanning, NMS, training, or evaluation) must be implemented by the student?
+- Which language arrangement satisfies the rubric, and where must the second or compiled language be integrated?
+- Does the approved ML design require a particular deployment pipeline or multiple outputs?
+- Are lane detection, video processing, braking zones, and driver alerts in the approved first version, or are they later ideas?
 - Which full-scene datasets are approved, and what are their use and redistribution conditions?
 - Is the 209/210 crop result appropriate to include in the submitted proposal?
-- Are video, lane detection, braking-zone logic, and alerts excluded from the first approved version?
 
 ## Repository update rules
 
 - Keep conclusions in readable Markdown or the format the user explicitly requests. Do not convert supplied material to JSON or another format.
 - When asked to upload a specific artifact, upload it in the requested form without rewriting its contents.
 - When replacing conclusions, remove superseded conclusion files as requested. Do not delete proposal drafts, source code, datasets, or other project files as cleanup unless the user names them.
-- Before any deletion, identify the exact files affected. This repository was empty when this conclusions file was created, so there were no prior files to remove.
+- Identify exact files before deleting them. When this file was first created, Re-visionv2 was empty, so there were no prior files to remove.
